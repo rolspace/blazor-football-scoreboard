@@ -14,4 +14,6 @@ RUN curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh \
 # them as root and tools (e.g. OpenCode needing ~/.local/state) fail with EACCES.
 RUN mkdir -p /home/vscode/.claude /home/vscode/.nuget /home/vscode/.config/opencode \
         /home/vscode/.local/share/opencode /home/vscode/.local/state \
-    && chown -R vscode:vscode /home/vscode/.claude /home/vscode/.nuget /home/vscode/.config /home/vscode/.local
+        /home/vscode/.aspnet/dev-certs /home/vscode/.dotnet/corefx/cryptography \
+    && chown -R vscode:vscode /home/vscode/.claude /home/vscode/.nuget /home/vscode/.config \
+        /home/vscode/.local /home/vscode/.aspnet /home/vscode/.dotnet

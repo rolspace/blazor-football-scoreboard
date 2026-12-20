@@ -12,6 +12,9 @@ git config core.hooksPath .githooks || true
 
 # Local HTTPS dev certificate used by Kestrel for https://localhost:500x
 dotnet dev-certs https || true
+# Public part only, written to the workspace so the host can trust it (see .devcontainer/README.md)
+mkdir -p .devcontainer/certs
+dotnet dev-certs https --export-path .devcontainer/certs/localhost.crt --format Pem || true
 
 dotnet tool restore
 dotnet restore
