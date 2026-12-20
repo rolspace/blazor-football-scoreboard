@@ -1,0 +1,41 @@
+{
+  "name": "Football Scoreboard",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/blazor-football-scoreboard",
+  "shutdownAction": "stopCompose",
+  "remoteUser": "vscode",
+
+  "features": {
+    // Docker CLI + host socket: required by Testcontainers in Football.Api.IntegrationTests
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+
+  // API, Blazor, Worker, Adminer, Postgres
+  "forwardPorts": [5001, 5002, 5003, 8080, 5432],
+  "portsAttributes": {
+    "5001": { "label": "Football.Api (https)", "protocol": "https" },
+    "5002": { "label": "Football.Blazor (https)", "protocol": "https" },
+    "5003": { "label": "Football.Worker (https)", "protocol": "https" },
+    "8080": { "label": "Adminer" },
+    "5432": { "label": "Postgres" }
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.vscode-dotnet-runtime",
+        "editorconfig.editorconfig",
+        "anthropic.claude-code",
+        "sst-dev.opencode"
+      ]
+    }
+  }
+}

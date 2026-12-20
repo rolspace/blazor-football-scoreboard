@@ -1,0 +1,58 @@
+name: footballscoreboard_devcontainer
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/blazor-football-scoreboard:cached
+      - claude-config:/home/vscode/.claude
+      - opencode-data:/home/vscode/.local/share/opencode
+      - opencode-config:/home/vscode/.config/opencode
+      - nuget-cache:/home/vscode/.nuget
+    environment:
+      ASPNETCORE_ENVIRONMENT: Localhost
+      DOTNET_ENVIRONMENT: Localhost
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      # Replaces the user-secrets step described in CLAUDE.md (dev-only credentials).
+      ConnectionStrings__FootballDbConnection: Host=db;Port=5432;Database=footballscoreboard_db;Username=postgres;Password=postgres
+      # Testcontainers (integration tests) talk to the host Docker daemon.
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: footballscoreboard_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # Seeded on first start only (takes a few minutes).
+      - ../scripts/localdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d footballscoreboard_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  adminer:
+    image: adminer
+    restart: unless-stopped
+    depends_on:
+      - db
+
+volumes:
+  db-data:
+  claude-config:
+  opencode-data:
+  opencode-config:
+  nuget-cache:
