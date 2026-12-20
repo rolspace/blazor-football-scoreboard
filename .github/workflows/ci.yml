@@ -2,7 +2,25 @@ name: ci
 run-name: Run CI
 
 on:
+  # Runs after a merge to main. Feature branches are covered by the pull_request trigger below,
+  # so a PR update does not run the same CI twice.
   push:
+    branches:
+      - main
+    paths-ignore:
+      - '**/*.md'
+      - '**/Dockerfile'
+      - .docker/**
+      - .vscode/**
+      - .dockerignore
+      - .editorconfig
+      - coverage/**
+      - docker-compose*
+      - README.md
+  # Runs on PRs against main, so CI can be a required check before merging.
+  pull_request:
+    branches:
+      - main
     paths-ignore:
       - '**/*.md'
       - '**/Dockerfile'
@@ -14,7 +32,10 @@ on:
       - docker-compose*
       - README.md
 
-concurrency: ${{ github.workflow }}
+# One run per branch/PR. A new push to a PR cancels its superseded run; runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ci:
@@ -26,6 +47,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history: SonarCloud needs it to analyze what a PR changes
+          fetch-depth: 0
 
       - name: Create test database
         env:
