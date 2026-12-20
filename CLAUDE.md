@@ -12,6 +12,12 @@ A .NET 10 system that simulates the 2019 NFL football season with real-time play
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the full technical design, layer structure, key patterns, API endpoints, and technology stack.
 
+## Commit Messages
+
+All commits must follow [Conventional Commits](https://www.conventionalcommits.org): `<type>(<optional scope>)!: <description>`, with type one of `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert` and a subject of at most 100 characters.
+
+Enforced by `.githooks/commit-msg` (enabled automatically in the dev container; elsewhere run `git config core.hooksPath .githooks` once) and by the `commit-lint` GitHub workflow on pull requests.
+
 ## Build and Test Commands
 
 ### Build
