@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Validates that the commit message follows Conventional Commits (https://www.conventionalcommits.org).
+# Usage: commit-msg <message-file>   (git passes the file path; CI reuses this script)
+set -euo pipefail
+
+TYPES='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
+PATTERN="^(${TYPES})(\([A-Za-z0-9._/-]+\))?!?: .+"
+MAX_LEN=100
+
+# First non-comment, non-empty line is the subject.
+subject=$(grep -vE '^\s*#' "$1" | sed -n '/[^[:space:]]/{p;q}' || true)
+
+# Allow messages git generates itself.
+if [[ "$subject" =~ ^(Merge\ |Revert\ \"|fixup!\ |squash!\ |amend!\ ) ]]; then
+  exit 0
+fi
+
+if [[ ! "$subject" =~ $PATTERN ]]; then
+  cat >&2 <<MSG
+Commit message rejected: it must follow Conventional Commits.
+
+  <type>(<optional scope>)!: <description>
+
+  types: ${TYPES//|/, }
+
+  examples:
+    feat: Added dev container
+    fix(api): Corrected hub URL handling
+    feat!: Dropped MySQL support
+
+Got: ${subject:-<empty>}
+MSG
+  exit 1
+fi
+
+if (( ${#subject} > MAX_LEN )); then
+  echo "Commit message rejected: subject is ${#subject} characters (max ${MAX_LEN})." >&2
+  exit 1
+fi
