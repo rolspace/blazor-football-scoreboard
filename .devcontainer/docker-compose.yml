@@ -12,6 +12,9 @@ services:
       - opencode-data:/home/vscode/.local/share/opencode
       - opencode-config:/home/vscode/.config/opencode
       - nuget-cache:/home/vscode/.nuget
+      # Keep the HTTPS dev certificate across rebuilds so the host only has to trust it once.
+      - dev-certs-aspnet:/home/vscode/.aspnet/dev-certs
+      - dev-certs-store:/home/vscode/.dotnet/corefx/cryptography
     environment:
       ASPNETCORE_ENVIRONMENT: Localhost
       DOTNET_ENVIRONMENT: Localhost
@@ -56,3 +59,5 @@ volumes:
   opencode-data:
   opencode-config:
   nuget-cache:
+  dev-certs-aspnet:
+  dev-certs-store:
