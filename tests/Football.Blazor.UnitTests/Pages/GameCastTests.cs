@@ -22,7 +22,7 @@ using GameCastPage = Football.Blazor.Pages.GameCast;
 
 namespace Football.Blazor.UnitTests.Pages;
 
-public class GameCastTests : TestContext
+public class GameCastTests : BunitContext
 {
     private readonly MockHttpMessageHandler mockHttp;
     private readonly Mock<IHubFactory<IHub>> mockHubFactory;
@@ -128,7 +128,7 @@ public class GameCastTests : TestContext
             .Respond("application/json", System.Text.Json.JsonSerializer.Serialize(gameStats));
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
 
         // Assert
@@ -190,7 +190,7 @@ public class GameCastTests : TestContext
             .Respond("application/json", "null");
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
 
         // Assert
@@ -224,7 +224,7 @@ public class GameCastTests : TestContext
             .Throw(new HttpRequestException("Network error"));
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
 
         // Assert
@@ -258,7 +258,7 @@ public class GameCastTests : TestContext
             .Respond(HttpStatusCode.InternalServerError);
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
 
         // Assert
@@ -339,7 +339,7 @@ public class GameCastTests : TestContext
             });
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
 
         cut.WaitForState(() => cut.FindComponents<GameCard>().Count == 1, TimeSpan.FromSeconds(2));
@@ -424,7 +424,7 @@ public class GameCastTests : TestContext
             .Respond("application/json", System.Text.Json.JsonSerializer.Serialize(gameStats));
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
 
         // Assert - component should render successfully
@@ -451,7 +451,7 @@ public class GameCastTests : TestContext
             .Respond(HttpStatusCode.InternalServerError);
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
 
         // Assert
@@ -517,7 +517,7 @@ public class GameCastTests : TestContext
             .Respond("application/json", System.Text.Json.JsonSerializer.Serialize(gameStats));
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
 
         // Assert - initial error state
@@ -577,7 +577,7 @@ public class GameCastTests : TestContext
         mockHubFactory.Setup(x => x.CreateHub()).Throws(new HubException("connection failed"));
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
 
         // Assert
@@ -622,7 +622,7 @@ public class GameCastTests : TestContext
         mockHubFactory.Setup(x => x.CreateHub()).Throws(new HubException("connection failed"));
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
 
         // Assert
@@ -667,7 +667,7 @@ public class GameCastTests : TestContext
         mockHubFactory.Setup(x => x.CreateHub()).Throws(new HubException("connection failed"));
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
 
         // Assert
@@ -713,7 +713,7 @@ public class GameCastTests : TestContext
         mockHubFactory.Setup(x => x.CreateHub()).Throws(new HubException("connection failed"));
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
         cut.WaitForState(() => cut.Markup.Contains("Live score updates are unavailable"), TimeSpan.FromSeconds(2));
 
@@ -721,7 +721,7 @@ public class GameCastTests : TestContext
         reloadButton.Click();
 
         // Assert
-        var navManager = Services.GetRequiredService<Bunit.TestDoubles.FakeNavigationManager>();
+        var navManager = Services.GetRequiredService<BunitNavigationManager>();
         navManager.History.Should().ContainSingle(e => e.Uri == navManager.Uri && e.Options.ForceLoad == true);
     }
 
@@ -761,7 +761,7 @@ public class GameCastTests : TestContext
             .Respond("application/json", System.Text.Json.JsonSerializer.Serialize(gameStats));
 
         // Act
-        var cut = RenderComponent<GameCastPage>(parameters => parameters
+        var cut = Render<GameCastPage>(parameters => parameters
             .Add(p => p.GameId, gameId));
         cut.WaitForState(() => cut.FindComponents<GameCard>().Count == 1, TimeSpan.FromSeconds(2));
 

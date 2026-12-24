@@ -1,4 +1,3 @@
-using AutoMapper;
 using Football.Application.Features.Games;
 using Football.Application.Features.Games.Models;
 using Football.Application.Features.Plays;
@@ -23,7 +22,6 @@ public class PlayLogBackgroundServiceTest
     private readonly Mock<IServiceScopeFactory> _mockScopeFactory;
     private readonly Mock<IServiceScope> _mockServiceScope;
     private readonly Mock<IServiceProvider> _mockServiceProvider;
-    private readonly Mock<IMapper> _mockMapper;
     private readonly Mock<ILogger<PlayLogBackgroundService>> _mockLogger;
     private readonly Mock<IHubFactory<IHub>> _mockHubConnectionFactory;
     private readonly Mock<IHub> _mockHub;
@@ -37,7 +35,6 @@ public class PlayLogBackgroundServiceTest
         _mockScopeFactory = new Mock<IServiceScopeFactory>();
         _mockServiceScope = new Mock<IServiceScope>();
         _mockServiceProvider = new Mock<IServiceProvider>();
-        _mockMapper = new Mock<IMapper>();
         _mockLogger = new Mock<ILogger<PlayLogBackgroundService>>();
         _mockHubConnectionFactory = new Mock<IHubFactory<IHub>>();
         _mockHub = new Mock<IHub>();
@@ -75,7 +72,6 @@ public class PlayLogBackgroundServiceTest
 
         var service = new PlayLogBackgroundService(
             _mockScopeFactory.Object,
-            _mockMapper.Object,
             _mockLogger.Object,
             _mockHubConnectionFactory.Object,
             _hubOptions,
@@ -101,7 +97,7 @@ public class PlayLogBackgroundServiceTest
             x => x.Log(
                 LogLevel.Information,
                 It.IsAny<EventId>(),
-                It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("Worker hosted service started")),
+                It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains("Worker hosted service started")),
                 It.IsAny<Exception>(),
                 It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
             Times.Once);
@@ -117,7 +113,6 @@ public class PlayLogBackgroundServiceTest
 
         var service = new PlayLogBackgroundService(
             _mockScopeFactory.Object,
-            _mockMapper.Object,
             _mockLogger.Object,
             _mockHubConnectionFactory.Object,
             _hubOptions,
@@ -135,7 +130,7 @@ public class PlayLogBackgroundServiceTest
             x => x.Log(
                 LogLevel.Critical,
                 It.IsAny<EventId>(),
-                It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("Worker hosted service did not start")),
+                It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains("Worker hosted service did not start")),
                 exception,
                 It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
             Times.Once);
@@ -156,7 +151,6 @@ public class PlayLogBackgroundServiceTest
 
         var service = new PlayLogBackgroundService(
             _mockScopeFactory.Object,
-            _mockMapper.Object,
             _mockLogger.Object,
             _mockHubConnectionFactory.Object,
             _hubOptions,
@@ -188,7 +182,6 @@ public class PlayLogBackgroundServiceTest
 
         var service = new PlayLogBackgroundService(
             _mockScopeFactory.Object,
-            _mockMapper.Object,
             _mockLogger.Object,
             _mockHubConnectionFactory.Object,
             _hubOptions,
@@ -208,7 +201,7 @@ public class PlayLogBackgroundServiceTest
             x => x.Log(
                 LogLevel.Information,
                 It.IsAny<EventId>(),
-                It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("Hub connection stopped")),
+                It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains("Hub connection stopped")),
                 It.IsAny<Exception>(),
                 It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
             Times.Once);
@@ -218,7 +211,7 @@ public class PlayLogBackgroundServiceTest
             x => x.Log(
                 LogLevel.Information,
                 It.IsAny<EventId>(),
-                It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("Worker hosted service stopped")),
+                It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains("Worker hosted service stopped")),
                 It.IsAny<Exception>(),
                 It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
             Times.Once);
@@ -239,7 +232,6 @@ public class PlayLogBackgroundServiceTest
 
         var service = new PlayLogBackgroundService(
             _mockScopeFactory.Object,
-            _mockMapper.Object,
             _mockLogger.Object,
             _mockHubConnectionFactory.Object,
             _hubOptions,
@@ -270,7 +262,6 @@ public class PlayLogBackgroundServiceTest
 
         var service = new PlayLogBackgroundService(
             _mockScopeFactory.Object,
-            _mockMapper.Object,
             _mockLogger.Object,
             _mockHubConnectionFactory.Object,
             _hubOptions,
@@ -287,7 +278,7 @@ public class PlayLogBackgroundServiceTest
             x => x.Log(
                 LogLevel.Information,
                 It.IsAny<EventId>(),
-                It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("Hub connection disposed")),
+                It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains("Hub connection disposed")),
                 It.IsAny<Exception>(),
                 It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
             Times.Once);
@@ -308,7 +299,6 @@ public class PlayLogBackgroundServiceTest
 
         var service = new PlayLogBackgroundService(
             _mockScopeFactory.Object,
-            _mockMapper.Object,
             _mockLogger.Object,
             _mockHubConnectionFactory.Object,
             _hubOptions,
@@ -325,7 +315,7 @@ public class PlayLogBackgroundServiceTest
             x => x.Log(
                 LogLevel.Information,
                 It.IsAny<EventId>(),
-                It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("Worker hosted service disposed")),
+                It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains("Worker hosted service disposed")),
                 It.IsAny<Exception>(),
                 It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
             Times.Once);
@@ -337,7 +327,6 @@ public class PlayLogBackgroundServiceTest
         // Act
         var service = new PlayLogBackgroundService(
             _mockScopeFactory.Object,
-            _mockMapper.Object,
             _mockLogger.Object,
             _mockHubConnectionFactory.Object,
             _hubOptions,
@@ -357,7 +346,6 @@ public class PlayLogBackgroundServiceTest
         // Act
         var service = new PlayLogBackgroundService(
             _mockScopeFactory.Object,
-            _mockMapper.Object,
             _mockLogger.Object,
             _mockHubConnectionFactory.Object,
             _hubOptions,

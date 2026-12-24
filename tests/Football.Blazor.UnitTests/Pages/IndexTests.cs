@@ -21,7 +21,7 @@ using IndexPage = Football.Blazor.Pages.Index;
 
 namespace Football.Blazor.UnitTests.Pages;
 
-public class IndexTests : TestContext
+public class IndexTests : BunitContext
 {
     private readonly MockHttpMessageHandler mockHttp;
     private readonly Mock<IHubFactory<IHub>> mockHubFactory;
@@ -109,7 +109,7 @@ public class IndexTests : TestContext
             .Respond("application/json", System.Text.Json.JsonSerializer.Serialize(games));
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
 
         // Assert
         cut.WaitForState(() => cut.FindComponents<Blazor.Components.GameCard>().Count == 2, TimeSpan.FromSeconds(2));
@@ -152,7 +152,7 @@ public class IndexTests : TestContext
             .Respond("application/json", System.Text.Json.JsonSerializer.Serialize(emptyGames));
 
         // Act
-        var cut = RenderComponent<IndexPage>();
+        var cut = Render<IndexPage>();
 
         // Assert
         IReadOnlyList<IRenderedComponent<GameCard>> gameCards = cut.FindComponents<GameCard>();
@@ -175,7 +175,7 @@ public class IndexTests : TestContext
             .Respond("application/json", "null");
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
 
         // Assert
         IReadOnlyList<IRenderedComponent<GameCard>> gameCards = cut.FindComponents<GameCard>();
@@ -196,7 +196,7 @@ public class IndexTests : TestContext
             .Respond(HttpStatusCode.InternalServerError);
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("An error occurred"), TimeSpan.FromSeconds(2));
@@ -221,7 +221,7 @@ public class IndexTests : TestContext
             .Throw(new HttpRequestException("Network error"));
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("An error occurred"), TimeSpan.FromSeconds(2));
@@ -263,7 +263,7 @@ public class IndexTests : TestContext
             .Respond("application/json", System.Text.Json.JsonSerializer.Serialize(games));
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
 
         cut.WaitForState(() => cut.FindComponents<GameCard>().Count == 1, TimeSpan.FromSeconds(2));
 
@@ -325,7 +325,7 @@ public class IndexTests : TestContext
             });
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
 
         // Assert - component should render successfully
         cut.Should().NotBeNull();
@@ -346,7 +346,7 @@ public class IndexTests : TestContext
             .Respond(HttpStatusCode.InternalServerError);
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("An error occurred"), TimeSpan.FromSeconds(2));
@@ -399,7 +399,7 @@ public class IndexTests : TestContext
             });
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
 
         // Assert - initial error state
         cut.WaitForState(() => cut.Markup.Contains("An error occurred"), TimeSpan.FromSeconds(2));
@@ -445,7 +445,7 @@ public class IndexTests : TestContext
         mockHubFactory.Setup(x => x.CreateHub()).Throws(new HubException("connection failed"));
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Live score updates are unavailable"), TimeSpan.FromSeconds(2));
@@ -478,7 +478,7 @@ public class IndexTests : TestContext
         mockHubFactory.Setup(x => x.CreateHub()).Throws(new HubException("connection failed"));
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Live score updates are unavailable"), TimeSpan.FromSeconds(2));
@@ -511,7 +511,7 @@ public class IndexTests : TestContext
         mockHubFactory.Setup(x => x.CreateHub()).Throws(new HubException("connection failed"));
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Live score updates are unavailable"), TimeSpan.FromSeconds(2));
@@ -545,14 +545,14 @@ public class IndexTests : TestContext
         mockHubFactory.Setup(x => x.CreateHub()).Throws(new HubException("connection failed"));
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
         cut.WaitForState(() => cut.Markup.Contains("Live score updates are unavailable"), TimeSpan.FromSeconds(2));
 
         var reloadButton = cut.FindAll("button").First(b => b.TextContent.Contains("Reload"));
         reloadButton.Click();
 
         // Assert
-        var navManager = Services.GetRequiredService<Bunit.TestDoubles.FakeNavigationManager>();
+        var navManager = Services.GetRequiredService<BunitNavigationManager>();
         navManager.History.Should().ContainSingle(e => e.Uri == navManager.Uri && e.Options.ForceLoad == true);
     }
 
@@ -580,7 +580,7 @@ public class IndexTests : TestContext
             .Respond("application/json", System.Text.Json.JsonSerializer.Serialize(games));
 
         // Act
-        IRenderedComponent<IndexPage> cut = RenderComponent<IndexPage>();
+        IRenderedComponent<IndexPage> cut = Render<IndexPage>();
         cut.WaitForState(() => cut.FindComponents<GameCard>().Count == 1, TimeSpan.FromSeconds(2));
 
         // Dispose the component

@@ -1,26 +1,13 @@
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
 using Football.Application.Features.Plays.Mappings;
 using Football.Application.Features.Plays.Models;
 using Football.Domain.Entities;
 
 namespace Football.Application.UnitTests;
 
-public class MapPlayDtoFromEntityProfileTest
+public class PlayMappingsTest
 {
-    private readonly IMapper _mapper;
-
-    public MapPlayDtoFromEntityProfileTest()
-    {
-        var configuration = new MapperConfiguration(cfg =>
-        {
-            cfg.AddProfile<MapFromEntityProfile>();
-        });
-        _mapper = configuration.CreateMapper();
-    }
-
     [Fact]
-    public void MapFromEntityProfile_Play_MapsToPlayDto()
+    public void PlayMappings_Play_MapsToPlayDto()
     {
         // Arrange
         var play = new Play
@@ -132,7 +119,7 @@ public class MapPlayDtoFromEntityProfileTest
         IQueryable<Play> plays = new List<Play> { play }.AsQueryable();
 
         // Act
-        PlayDto result = plays.ProjectTo<PlayDto>(_mapper.ConfigurationProvider).First();
+        PlayDto result = plays.Select(PlayMappings.ToPlayDto).First();
 
         // Assert
         Assert.NotNull(result);
@@ -160,7 +147,7 @@ public class MapPlayDtoFromEntityProfileTest
     }
 
     [Fact]
-    public void MapFromEntityProfile_Play_WithEndGame_MapsGameOverCorrectly()
+    public void PlayMappings_Play_WithEndGame_MapsGameOverCorrectly()
     {
         // Arrange
         var play = new Play
@@ -180,7 +167,7 @@ public class MapPlayDtoFromEntityProfileTest
         IQueryable<Play> plays = new List<Play> { play }.AsQueryable();
 
         // Act
-        PlayDto result = plays.ProjectTo<PlayDto>(_mapper.ConfigurationProvider).First();
+        PlayDto result = plays.Select(PlayMappings.ToPlayDto).First();
 
         // Assert
         Assert.True(result.GameOver);
@@ -188,7 +175,7 @@ public class MapPlayDtoFromEntityProfileTest
     }
 
     [Fact]
-    public void MapFromEntityProfile_Play_WithKickoff_MapsKickoffCorrectly()
+    public void PlayMappings_Play_WithKickoff_MapsKickoffCorrectly()
     {
         // Arrange
         var play = new Play
@@ -208,7 +195,7 @@ public class MapPlayDtoFromEntityProfileTest
         IQueryable<Play> plays = new List<Play> { play }.AsQueryable();
 
         // Act
-        PlayDto result = plays.ProjectTo<PlayDto>(_mapper.ConfigurationProvider).First();
+        PlayDto result = plays.Select(PlayMappings.ToPlayDto).First();
 
         // Assert
         Assert.True(result.Kickoff);
@@ -219,7 +206,7 @@ public class MapPlayDtoFromEntityProfileTest
     }
 
     [Fact]
-    public void MapFromEntityProfile_Play_WithPunt_MapsPuntCorrectly()
+    public void PlayMappings_Play_WithPunt_MapsPuntCorrectly()
     {
         // Arrange
         var play = new Play
@@ -239,7 +226,7 @@ public class MapPlayDtoFromEntityProfileTest
         IQueryable<Play> plays = new List<Play> { play }.AsQueryable();
 
         // Act
-        PlayDto result = plays.ProjectTo<PlayDto>(_mapper.ConfigurationProvider).First();
+        PlayDto result = plays.Select(PlayMappings.ToPlayDto).First();
 
         // Assert
         Assert.False(result.Kickoff);
@@ -250,7 +237,7 @@ public class MapPlayDtoFromEntityProfileTest
     }
 
     [Fact]
-    public void MapFromEntityProfile_Play_WithAwayTeamPossession_MapsTeamPossessionCorrectly()
+    public void PlayMappings_Play_WithAwayTeamPossession_MapsTeamPossessionCorrectly()
     {
         // Arrange
         var play = new Play
@@ -270,7 +257,7 @@ public class MapPlayDtoFromEntityProfileTest
         IQueryable<Play> plays = new List<Play> { play }.AsQueryable();
 
         // Act
-        PlayDto result = plays.ProjectTo<PlayDto>(_mapper.ConfigurationProvider).First();
+        PlayDto result = plays.Select(PlayMappings.ToPlayDto).First();
 
         // Assert
         Assert.False(result.HomeTeamPossession);

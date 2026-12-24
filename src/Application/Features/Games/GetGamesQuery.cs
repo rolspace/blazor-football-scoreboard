@@ -1,5 +1,4 @@
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
+using Football.Application.Features.Games.Mappings;
 using Football.Application.Features.Games.Models;
 using Football.Application.Interfaces;
 using MediatR;
@@ -16,20 +15,16 @@ public class GetGamesQueryHandler : IRequestHandler<GetGamesQuery, IEnumerable<G
 {
     private readonly IFootballDbContext _footballDbContext;
 
-    private readonly IMapper _mapper;
-
-    public GetGamesQueryHandler(IFootballDbContext footballDbContext, IMapper mapper)
+    public GetGamesQueryHandler(IFootballDbContext footballDbContext)
     {
         _footballDbContext = footballDbContext;
-        _mapper = mapper;
     }
 
     public async Task<IEnumerable<GameDto>> Handle(GetGamesQuery request, CancellationToken cancellationToken)
     {
         return await _footballDbContext.Games
                 .Where(game => game.Week == request.Week)
-                .Include(game => game.Stats)
-                .ProjectTo<GameDto>(_mapper.ConfigurationProvider)
+                .Select(GameMappings.ToGameDto)
                 .ToListAsync(cancellationToken: cancellationToken);
     }
 }

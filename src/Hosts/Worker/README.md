@@ -4,7 +4,7 @@ This .NET 10 web application runs a background service that replays game logs fr
 
 ## Requirements
 
-- .NET 10+ SDK
+- .NET 10 SDK 10.0.405 (pinned in `global.json`)
 - Visual Studio Code 1.83+
 - Docker Desktop 4.53+
 

@@ -1,9 +1,9 @@
-using AutoMapper;
 using Football.Application.Features.Games;
 using Football.Application.Features.Games.Models;
 using Football.Application.Features.Plays;
 using Football.Application.Features.Plays.Models;
 using Football.Application.Features.Stats;
+using Football.Application.Features.Stats.Mappings;
 using Football.Application.Interfaces;
 using Football.Application.Services;
 using Football.Application.Options;
@@ -22,8 +22,6 @@ public class PlayLogBackgroundService : BackgroundService, IAsyncDisposable
 
     private readonly ResiliencePipeline _pipeline;
 
-    private readonly IMapper _mapper;
-
     private readonly IServiceScopeFactory _scopeFactory;
 
     private readonly ILogger<PlayLogBackgroundService> _logger;
@@ -35,7 +33,6 @@ public class PlayLogBackgroundService : BackgroundService, IAsyncDisposable
     private readonly IHostApplicationLifetime _applicationLifetime;
 
     public PlayLogBackgroundService(IServiceScopeFactory scopeFactory,
-        IMapper mapper,
         ILogger<PlayLogBackgroundService> logger,
         IHubFactory<IHub> hubConnectionFactory,
         IOptions<HubOptions> hubOptionsAccessor,
@@ -43,7 +40,6 @@ public class PlayLogBackgroundService : BackgroundService, IAsyncDisposable
         IHostApplicationLifetime applicationLifetime)
     {
         _scopeFactory = scopeFactory;
-        _mapper = mapper;
         _logger = logger;
         _scoreboardOptions = scoreboardOptionsAccesor.Value;
         _applicationLifetime = applicationLifetime;
@@ -109,7 +105,7 @@ public class PlayLogBackgroundService : BackgroundService, IAsyncDisposable
 
                     foreach (PlayDto playDto in playDtos)
                     {
-                        SaveGameStatsCommand saveGameStatsCommand = _mapper.Map<SaveGameStatsCommand>(playDto);
+                        SaveGameStatsCommand saveGameStatsCommand = playDto.ToSaveGameStatsCommand();
 
                         await mediator.Send(saveGameStatsCommand, cancellationToken);
                         await _hub.SendPlayWithRetryAsync(_pipeline, playDto, cancellationToken);

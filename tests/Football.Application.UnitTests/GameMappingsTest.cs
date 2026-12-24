@@ -1,5 +1,3 @@
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
 using Football.Application.Features.Games.Mappings;
 using Football.Application.Features.Games.Models;
 using Football.Domain.Entities;
@@ -7,21 +5,10 @@ using Football.Domain.Enums;
 
 namespace Football.Application.UnitTests;
 
-public class MapGameDtoFromEntityProfileTest
+public class GameMappingsTest
 {
-    private readonly IMapper _mapper;
-
-    public MapGameDtoFromEntityProfileTest()
-    {
-        var configuration = new MapperConfiguration(cfg =>
-        {
-            cfg.AddProfile<MapFromEntityProfile>();
-        });
-        _mapper = configuration.CreateMapper();
-    }
-
     [Fact]
-    public void MapFromEntityProfile_Game_MapsToGameDto()
+    public void GameMappings_Game_MapsToGameDto()
     {
         // Arrange
         var game = new Game
@@ -41,7 +28,7 @@ public class MapGameDtoFromEntityProfileTest
         IQueryable<Game> games = new List<Game> { game }.AsQueryable();
 
         // Act
-        GameDto result = games.ProjectTo<GameDto>(_mapper.ConfigurationProvider).First();
+        GameDto result = games.Select(GameMappings.ToGameDto).First();
 
         // Assert
         Assert.NotNull(result);
