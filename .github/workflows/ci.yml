@@ -46,7 +46,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # Full history: SonarCloud needs it to analyze what a PR changes
           fetch-depth: 0
@@ -59,18 +59,18 @@ jobs:
           docker run --name footballscoreboard_testdb -e POSTGRES_PASSWORD="$DB_PASSWORD" -e POSTGRES_DB=${{ vars.DB_NAME }} -p 5432:5432 -v ${{github.workspace}}/scripts/testdb:/docker-entrypoint-initdb.d -d postgres:17
 
       - name: Setup .NET Core SDK
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
 
       - name: Set up JDK
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: 17
           distribution: 'zulu'
 
       - name: Cache SonarCloud packages
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/sonar/cache
           key: ${{ runner.os }}-sonar
@@ -78,7 +78,7 @@ jobs:
 
       - name: Cache SonarCloud scanner
         id: cache-sonar-scanner
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ./.sonar/scanner
           key: ${{ runner.os }}-sonar-scanner
@@ -92,7 +92,7 @@ jobs:
 
       - name: Cache coverage tool
         id: cache-coverage-tool
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ./.tools/coverage
           key: ${{ runner.os }}-coverage-tool

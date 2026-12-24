@@ -1,5 +1,4 @@
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
+using Football.Application.Features.Plays.Mappings;
 using Football.Application.Features.Plays.Models;
 using Football.Application.Interfaces;
 using MediatR;
@@ -20,12 +19,9 @@ public class GetPlaysQueryHandler : IRequestHandler<GetPlaysQuery, IEnumerable<P
 {
     private readonly IFootballDbContext _footballDbContext;
 
-    private readonly IMapper _mapper;
-
-    public GetPlaysQueryHandler(IFootballDbContext footballDbContext, IMapper mapper)
+    public GetPlaysQueryHandler(IFootballDbContext footballDbContext)
     {
         _footballDbContext = footballDbContext;
-        _mapper = mapper;
     }
 
     public async Task<IEnumerable<PlayDto>> Handle(GetPlaysQuery request, CancellationToken cancellationToken)
@@ -35,7 +31,7 @@ public class GetPlaysQueryHandler : IRequestHandler<GetPlaysQuery, IEnumerable<P
                 && p.Quarter == request.Quarter
                 && p.QuarterSecondsRemaining.HasValue
                 && p.QuarterSecondsRemaining == request.QuarterSecondsRemaining)
-            .ProjectTo<PlayDto>(_mapper.ConfigurationProvider)
+            .Select(PlayMappings.ToPlayDto)
             .ToListAsync(cancellationToken: cancellationToken);
     }
 }

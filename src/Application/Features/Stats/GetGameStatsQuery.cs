@@ -1,5 +1,4 @@
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
+using Football.Application.Features.Stats.Mappings;
 using Football.Application.Features.Stats.Models;
 using Football.Application.Interfaces;
 using Football.Domain.Entities;
@@ -17,12 +16,9 @@ public class GetGameStatsQueryHandler : IRequestHandler<GetGameStatsQuery, GameS
 {
     private readonly IFootballDbContext _footballDbContext;
 
-    private readonly IMapper _mapper;
-
-    public GetGameStatsQueryHandler(IFootballDbContext footballDbContext, IMapper mapper)
+    public GetGameStatsQueryHandler(IFootballDbContext footballDbContext)
     {
         _footballDbContext = footballDbContext;
-        _mapper = mapper;
     }
 
     public async Task<GameStatDto?> Handle(GetGameStatsQuery request, CancellationToken cancellationToken)
@@ -34,7 +30,7 @@ public class GetGameStatsQueryHandler : IRequestHandler<GetGameStatsQuery, GameS
         if (game is null) return default;
 
         List<StatDto> gameStats = await _footballDbContext.Stats.Where(s => s.GameId == request.Id)
-            .ProjectTo<StatDto>(_mapper.ConfigurationProvider)
+            .Select(StatMappings.ToStatDto)
             .ToListAsync(cancellationToken);
 
         return new GameStatDto()

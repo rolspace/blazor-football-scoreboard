@@ -4,10 +4,10 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     && apt-get install -y --no-install-recommends postgresql-client ripgrep \
     && rm -rf /var/lib/apt/lists/*
 
-# global.json pins SDK 10.0.100 without roll-forward, and the image ships a newer feature band
-# (10.0.4xx), which the SDK resolver rejects. Install the exact pinned SDK, like CI does.
+# global.json pins SDK 10.0.405 without roll-forward, and the image may ship a different SDK
+# version, which the SDK resolver rejects. Install the exact pinned SDK, like CI does.
 RUN curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh \
-    && bash /tmp/dotnet-install.sh --version 10.0.100 --install-dir /usr/share/dotnet \
+    && bash /tmp/dotnet-install.sh --version 10.0.405 --install-dir /usr/share/dotnet \
     && rm /tmp/dotnet-install.sh
 
 # Pre-create the parents of the volume mounts so they are owned by vscode. Otherwise Docker creates

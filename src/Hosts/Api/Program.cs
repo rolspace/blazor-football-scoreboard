@@ -49,7 +49,8 @@ try
     builder.Services
         .AddApiVersioning(options =>
         {
-            options.AssumeDefaultVersionWhenUnspecified = true;
+            // Versions are only read from the URL (api/v{version}); every route carries one.
+            options.ApiVersionReader = new UrlSegmentApiVersionReader();
             options.DefaultApiVersion = new ApiVersion(1.0);
         })
         .AddMvc()

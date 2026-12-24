@@ -4,7 +4,7 @@ using Football.Blazor.Components;
 
 namespace Football.Blazor.UnitTests.Components;
 
-public class GameCardTests : TestContext
+public class GameCardTests : BunitContext
 {
     [Fact]
     public void GameCard_RendersWithValidData()
@@ -24,7 +24,7 @@ public class GameCardTests : TestContext
         };
 
         // Act
-        IRenderedComponent<GameCard> cut = RenderComponent<GameCard>(parameters => parameters
+        IRenderedComponent<GameCard> cut = Render<GameCard>(parameters => parameters
             .Add(p => p.GameId, 123)
             .Add(p => p.Play, play));
 
@@ -33,7 +33,7 @@ public class GameCardTests : TestContext
         cut.Find("a[href='/game/123']").Should().NotBeNull();
 
         // Check team names are displayed
-        IRefreshableElementCollection<AngleSharp.Dom.IElement> teamElements = cut.FindAll(".mdc-typography--body2");
+        System.Collections.Generic.IReadOnlyList<AngleSharp.Dom.IElement> teamElements = cut.FindAll(".mdc-typography--body2");
         teamElements.Should().Contain(e => e.TextContent.Contains("Bills"));
         teamElements.Should().Contain(e => e.TextContent.Contains("Chiefs"));
 
@@ -54,7 +54,7 @@ public class GameCardTests : TestContext
         var emptyPlay = new PlayDto();
 
         // Act
-        var cut = RenderComponent<GameCard>(parameters => parameters
+        var cut = Render<GameCard>(parameters => parameters
             .Add(p => p.GameId, 1)
             .Add(p => p.Play, emptyPlay));
 
@@ -83,7 +83,7 @@ public class GameCardTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<GameCard>(parameters => parameters
+        var cut = Render<GameCard>(parameters => parameters
             .Add(p => p.GameId, 1)
             .Add(p => p.Play, play));
 
@@ -104,7 +104,7 @@ public class GameCardTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<GameCard>(parameters => parameters
+        var cut = Render<GameCard>(parameters => parameters
             .Add(p => p.GameId, gameId)
             .Add(p => p.Play, play));
 
@@ -127,7 +127,7 @@ public class GameCardTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<GameCard>(parameters => parameters
+        var cut = Render<GameCard>(parameters => parameters
             .Add(p => p.GameId, 1)
             .Add(p => p.Play, play));
 

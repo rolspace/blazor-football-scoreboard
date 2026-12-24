@@ -1,14 +1,14 @@
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16 AS base
 WORKDIR /app
 COPY .docker/volumes/certs/api/Api_Cert.pem /usr/local/share/ca-certificates/Api_Cert.crt
 RUN update-ca-certificates --verbose
 # Creates a non-root user with an explicit UID and adds permission to access the /app folder
 # For more info, please refer to https://aka.ms/vscode-docker-dotnet-configure-containers
-RUN adduser -u 5678 --disabled-password --gecos "" appuser && chown -R appuser /app
+RUN useradd --uid 5678 --create-home appuser && chown -R appuser /app
 USER appuser
 EXPOSE 443
 
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405 AS build
 ARG configuration=Release
 WORKDIR /src
 COPY ["src/Domain/Football.Domain.csproj", "Domain/"]

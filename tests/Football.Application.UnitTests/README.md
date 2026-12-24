@@ -4,7 +4,7 @@ Unit tests for the [Football.Application](/src/Application/) project.
 
 ## Requirements
 
-- .NET 10+ SDK
+- .NET 10 SDK 10.0.405 (pinned in `global.json`)
 
 ## Running Tests
 

@@ -15,7 +15,7 @@ A .NET 10 system that simulates the 2019 NFL football season with real-time play
 ```
 src/
 ├── Domain/              # Entities and enums (no dependencies)
-├── Application/         # Business logic, MediatR queries, AutoMapper, FluentValidation
+├── Application/         # Business logic, MediatR queries, FluentValidation
 │   └── Features/        # Organized by domain (Games, Plays, Stats)
 ├── Infrastructure/      # EF Core, SignalR client, Polly, Npgsql
 │   ├── Persistence/     # DbContext and configurations
@@ -29,7 +29,7 @@ src/
 ## Key Patterns
 
 - **CQRS with MediatR**: All queries in `Application/Features/` follow the pattern: Query → Validator → Handler
-- **AutoMapper**: DTOs mapped in `Mappings` folders within each feature
+- **Mappings**: Explicit mappings in `Mappings` folders within each feature (e.g. `GameMappings.ToGameDto`). Entity→DTO mappings are `Expression`s passed to `Select`, so EF Core translates them to SQL
 - **FluentValidation**: Validators registered via DI in `ConfigureServices.cs`
 - **Entity Framework Core**: PostgreSQL with Npgsql provider
 - **SignalR**: Hub at `/hub/plays` for real-time communication
@@ -46,7 +46,8 @@ src/
 
 ## Technology Stack
 
-- **Target Framework**: .NET 10.0 (see `global.json`)
+- **Target Framework**: .NET 10.0, SDK 10.0.405 pinned in `global.json` (runtime 10.0.16)
+- **Container Images**: `mcr.microsoft.com/dotnet/sdk:10.0.405` and `mcr.microsoft.com/dotnet/aspnet:10.0.16`
 - **Database**: PostgreSQL 17 with Npgsql provider
 - **Logging**: Serilog configured in all hosts
 - **API Versioning**: `Asp.Versioning` library
